@@ -6,22 +6,45 @@ LogScope is a local Python command-line tool for summarizing common Linux authen
 
 Python 3 is required. The tool uses only Python's standard library.
 
+### 1. Download the project
+
+```bash
+git clone https://github.com/bxi7/logscope-linux-log-analyzer.git
+cd logscope-linux-log-analyzer
+```
+
+### 2. See the available options
+
+```bash
+python3 logscope.py --help
+```
+
+### 3. Analyze the authentication log
+
+```bash
+sudo python3 logscope.py /var/log/auth.log
+```
+
+If your account can already read the log, you can omit `sudo`:
+
 ```bash
 python3 logscope.py /var/log/auth.log
 ```
 
-If access to the system log is restricted, run with the required read permission, for example:
+### 4. Save reports as JSON and CSV
 
 ```bash
 sudo python3 logscope.py /var/log/auth.log --json-out report.json --csv-out events.csv
 ```
 
-You can also analyze a copied log or a text export from `journalctl`:
+### 5. Analyze a journal export
 
 ```bash
-journalctl -u ssh --no-pager > ssh-log.txt
+sudo journalctl -u ssh --no-pager > ssh-log.txt
 python3 logscope.py ssh-log.txt
 ```
+
+The tool reads a text log and reports recognized events. It does not connect to a network or modify the source log.
 
 ## Output
 
